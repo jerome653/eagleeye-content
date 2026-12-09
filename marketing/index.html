@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Maps Rank Tracker: see your rank on every street | Eagle Eye</title>
+<meta name="description" content="Eagle Eye is a local rank tracker for Google Maps and Apple Maps. See where you rank in the map pack from every street around your business, and which rival takes the customers you miss.">
+<link rel="canonical" href="https://eagleeye.sgen.com/">
+<meta property="og:title" content="Google Maps Rank Tracker: see your rank on every street | Eagle Eye">
+<meta property="og:description" content="Eagle Eye is a local rank tracker for Google Maps and Apple Maps. See where you rank in the map pack from every street around your business, and which rival takes the customers you miss.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eagleeye.sgen.com/">
+<meta property="og:site_name" content="Eagle Eye">
+<meta property="og:image" content="https://eagleeye.sgen.com/assets/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Maps Rank Tracker: see your rank on every street | Eagle Eye">
+<meta name="twitter:description" content="Eagle Eye is a local rank tracker for Google Maps and Apple Maps. See where you rank in the map pack from every street around your business, and which rival takes the customers you miss.">
+<meta name="twitter:image" content="https://eagleeye.sgen.com/assets/og/home.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050505">
+<link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Eagle Eye","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://eagleeye.sgen.com","publisher":{"@type":"Organization","name":"SGEN"},"description":"Google Maps and Apple Maps rank tracker that measures local rank from every point of a grid around a business."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Eagle Eye","url":"https://eagleeye.sgen.com/","publisher":{"@type":"Organization","name":"SGEN","url":"https://sgen.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a Google Maps rank tracker?","acceptedAnswer":{"@type":"Answer","text":"A tool that records where a business appears in Google Maps results for a search phrase. Eagle Eye runs that search from every point of a grid around the business, from 3×3 to 21×21 points, so you see your rank street by street instead of from one spot."}},{"@type":"Question","name":"Why is my map pack rank different on every street?","acceptedAnswer":{"@type":"Answer","text":"Google ranks local results partly by how close the searcher is. A customer a mile north sees a different top 3 from one a mile south. One search from your desk shows one of those maps; a grid shows all of them."}},{"@type":"Question","name":"How is Eagle Eye different from other grid rank trackers?","acceptedAnswer":{"@type":"Answer","text":"Most grid trackers stop at the heat map. Eagle Eye also names the business that beats you at each point, projects your numbers if up to 10 rivals closed, answers plain questions about a scan, checks whether a change you made moved your share more than your rivals, and posts results to your own systems."}},{"@type":"Question","name":"Does Eagle Eye use AI?","acceptedAnswer":{"@type":"Answer","text":"The Ask the map answers come from the scan’s own points, not from an AI model, so the same question gets the same answer every time. If your team uses an AI assistant, an API key lets it read your scans, trends and competitors through 18 tools."}},{"@type":"Question","name":"What is in the full audit?","acceptedAnswer":{"@type":"Answer","text":"We scan your business on your most important search phrases across a grid of your area, then show you three things: where you are in the top 3, where you are not, and which business takes those streets instead."}},{"@type":"Question","name":"Does it track Apple Maps too?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every scan can run on Google Maps or Apple Maps."}}]}</script>
+</head>
+<body>
+<div id="glow"></div>
+<nav id="nav">
+  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a>
+  <div class="links"><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="beat-competitors.html">Beat competitors</a><a href="compare.html">Compare</a><a href="locations/index.html">Locations</a><a href="pricing.html">Pricing</a></div>
+  <a class="btn line sm" href="https://eagleeye.sgen.com/app/">Sign in</a>
+  <a class="btn red sm" href="access.html">Get my audit</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"></button>
+</nav>
+
+<header id="hero">
+  <canvas id="city" aria-label="An animated grid sweep over a city map, coloured by rank"></canvas>
+  <div class="probe" id="probe"></div>
+  <aside class="hud" aria-hidden="true">
+    <div class="t"><span>Live sweep</span><span id="hudPts">0</span></div>
+    <div class="row"><span>LSOV</span><b id="hudL">0%</b></div>
+    <div class="row"><span>ARP</span><b id="hudA">-</b></div>
+    <div class="row"><span>ATRP</span><b id="hudT">-</b></div>
+    <div class="bar"><i id="hudBar"></i></div>
+  </aside>
+  <div class="hero-copy">
+    <div class="kicker">Google Maps rank tracker · Apple Maps</div>
+    <h1>Every street.<br><span class="stroke">Every rank.</span><br><span class="r">Take the top 3.</span></h1>
+    <p class="lede">Your customers search from hundreds of spots, and each one sees a different map pack. Eagle Eye searches from every point of a grid around your business and shows where you rank, and who ranks above you. Move your cursor over the city.</p>
+    <div class="hero-cta"><form class="audit hero" action="access.html" method="get">
+    <label class="sr" for="ae-hero">Work email</label>
+    <input id="ae-hero" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form></div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</header>
+<aside class="facts-box" aria-label="Key facts"><h2>KEY FACTS</h2><ul><li>Eagle Eye is a local rank tracker: it measures where a business ranks on Google Maps and Apple Maps from every point of a grid, from 3×3 to 21×21.</li><li>Each scan reports three numbers: LSOV (share of points in the top 3), ARP and ATRP, all defined in the glossary.</li><li>It names the rival that beats you at each point and projects your numbers if up to 10 of them closed.</li><li>One credit per grid point searched, from a monthly balance an organisation shares.</li><li>Built by SGEN. Sign in at eagleeye.sgen.com/app.</li></ul></aside><div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+<section class="block" id="why">
+  <div class="eyebrow reveal"><b>●</b> Why it matters</div>
+  <h2 class="reveal">One search shows one street.<br><span class="r">Your customers are on all of them.</span></h2>
+  <div class="pillars">
+    <article class="pillar reveal"><span class="pn">01</span><h3>Your desk is not your customer.</h3><p>One search from your office shows one rank. A customer two miles away sees a different top 3, and that is the one they call.</p></article>
+    <article class="pillar reveal"><span class="pn">02</span><h3>Rank is the reason. Customers are the result.</h3><p>Every street where you reach the top 3 is a street where calls, directions and visits can find you. Eagle Eye shows which streets to win next.</p></article>
+    <article class="pillar reveal"><span class="pn">03</span><h3>Let the numbers judge.</h3><p>Paying someone for local SEO? Run the same grid every month. Your share of the map either moved or it did not, and nobody has to argue about it.</p></article>
+  </div>
+</section>
+<section class="block" id="numbers">
+  <div class="eyebrow reveal"><b>01</b> The numbers</div>
+  <h2 class="reveal">One number lies.<br><span class="stroke">Three don't.</span></h2>
+  <p class="body reveal">Each scan comes down to three numbers a client can follow over time. Click any point to change its rank, or load a preset, and watch them move.</p>
+  <div class="lab">
+    <div class="reveal">
+      <div class="board">
+        <div class="cells" id="cells"></div>
+        <div class="hint"><span>Click a point: 1 → 3 → 7 → 15 → 20+ → off</span><span>□ = business location</span></div>
+      </div>
+      <div class="presets" id="presets">
+        <button class="chip on" data-p="real">A real-looking market</button>
+        <button class="chip" data-p="liar">Looks great on ARP</button>
+        <button class="chip" data-p="king">Owns the map</button>
+        <button class="chip" data-p="lake">Lake on the east side</button>
+      </div>
+    </div>
+    <div class="meters reveal">
+      <div class="meter"><span class="k">LSOV</span><span class="v" id="mL">0%</span><span class="n">Share of local voice</span>
+        <span class="d">The share of searched points where you sit in the top 3. How much of the map you hold.</span></div>
+      <div class="meter" id="mArpBox"><span class="k">ARP</span><span class="v" id="mA">-</span><span class="n">Average rank position</span>
+        <span class="d">Your average rank where you rank at all. It skips the points where you were not found, so it flatters a business that is invisible on most of the map.</span></div>
+      <div class="meter"><span class="k">ATRP</span><span class="v" id="mT">-</span><span class="n">Average total rank position</span>
+        <span class="d">The same average, with every point where you were not found counted as 21. The honest one.</span></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="why" style="background:linear-gradient(180deg,transparent,#0a0a0a 30%,#0a0a0a 70%,transparent)">
+  <div class="prox">
+    <div>
+      <div class="eyebrow reveal"><b>02</b> Why you lose</div>
+      <h2 class="reveal">Too far away,<br>or <span class="r">out-ranked?</span></h2>
+      <p class="body reveal">Losing because you are far away and losing despite being close need opposite fixes. Eagle Eye measures how much distance explains the order of the results at every point, and counts the rivals that beat you from further away.</p>
+      <div class="toggle reveal" id="kw"><button class="on" data-k="0">"dentist"</button><button data-k="1">"dentistry for children"</button></div>
+      <div class="rho reveal"><span id="rho">0.10</span><small>HOW MUCH DISTANCE EXPLAINS THE RANKING</small></div>
+      <p class="foot reveal">Measured on real scans in the same city and the same week. One keyword is a prominence contest, the other a proximity contest, for the same business.</p>
+    </div>
+    <div class="scatter reveal"><canvas id="sc"></canvas></div>
+  </div>
+</section>
+<section id="features">
+  <div class="hwrap" id="hwrap">
+    <div class="hsticky">
+      <div class="hhead">
+        <div><div class="eyebrow"><b>03</b> Beyond the heat map</div><h2>Read the map<br><span class="stroke">like a strategist.</span></h2></div>
+        <div class="hcount"><b id="fIdx">01</b> / 09</div>
+      </div>
+      <div class="htrack" id="htrack"><article class="fcard"><div class="no"><span>01</span><i>●</i></div><div class="art"><div class="askbox"><div class="q" data-ask></div><div class="a"></div></div></div><h3>Ask the map</h3><p>Type “where am I weakest?” or “who beats me on the east side?” and get one sentence back, with those points outlined on the map. No AI model: the same question always gets the same answer.</p></article><article class="fcard"><div class="no"><span>02</span><i>●</i></div><div class="art"><div class="askbox" style="font-size:12px;line-height:1.7;color:#cfcfcf">You hold <b style="color:#4AE08A">38%</b> of the map.<br>Strongest: north and centre.<br>Weakest: <b style="color:#FF2A2E">east side</b>.<br>Since last scan: <b style="color:#4AE08A">+6 points</b>.</div></div><h3>The scan, in plain English</h3><p>A short summary of every finished scan: how much of the map you hold, where you are strongest and weakest, who holds the most, and what changed since last time.</p></article><article class="fcard"><div class="no"><span>03</span><i>●</i></div><div class="art"><div style="width:100%;font-family:var(--mono);font-size:12px;display:grid;gap:7px"><div style="display:flex;justify-content:space-between;border-bottom:1px dashed #222;padding-bottom:5px"><span style="color:#999">Website</span><span style="color:#4AE08A">FINE</span></div><div style="display:flex;justify-content:space-between;border-bottom:1px dashed #222;padding-bottom:5px"><span style="color:#999">Phone</span><span style="color:#4AE08A">FINE</span></div><div style="display:flex;justify-content:space-between;border-bottom:1px dashed #222;padding-bottom:5px"><span style="color:#999">Hours</span><span style="color:#FF2A2E">GAP</span></div><div style="display:flex;justify-content:space-between;border-bottom:1px dashed #222;padding-bottom:5px"><span style="color:#999">Category</span><span style="color:#4AE08A">FINE</span></div><div style="display:flex;justify-content:space-between;border-bottom:1px dashed #222;padding-bottom:5px"><span style="color:#999">Reviews</span><span style="color:#FF2A2E">GAP</span></div><div style="display:flex;justify-content:space-between;border-bottom:1px dashed #222;padding-bottom:5px"><span style="color:#999">Rating</span><span style="color:#4AE08A">FINE</span></div></div></div><h3>Your map card against the leaders</h3><p>Your Google Maps card beside the 10 businesses with the highest LSOV: website, phone, hours, category, reviews and rating, each marked fine or a gap.</p></article><article class="fcard"><div class="no"><span>04</span><i>●</i></div><div class="art"><div class="mini" data-mini></div></div><h3>What if a rival closed?</h3><p>Pick up to 10 competitors and see your LSOV, ARP and ATRP as if they were gone. A projection from the scan you have, with nothing charged.</p></article><article class="fcard"><div class="no"><span>05</span><i>●</i></div><div class="art"><svg class="wave" viewBox="0 0 300 140" aria-hidden="true"><path d="M0 110 C40 108 70 104 100 100" stroke="#555" stroke-width="2" fill="none"/><line x1="100" y1="10" x2="100" y2="130" stroke="#FF2A2E" stroke-dasharray="4 4"/><text x="106" y="22" fill="#FF2A2E" font-family="IBM Plex Mono" font-size="10">NEW PHOTOS</text><path d="M100 100 C150 92 200 60 300 30" stroke="#4AE08A" stroke-width="3" fill="none" stroke-dasharray="300" stroke-dashoffset="300"><animate attributeName="stroke-dashoffset" from="300" to="0" dur="2.4s" repeatCount="indefinite"/></path><path d="M100 100 C150 98 200 94 300 88" stroke="#666" stroke-width="2" fill="none" stroke-dasharray="5 5"/><text x="226" y="104" fill="#777" font-family="IBM Plex Mono" font-size="10">RIVALS</text></svg></div><h3>Did it work?</h3><p>Log what you did, like new photos or a run of reviews, and see whether your share of the map grew more than your rivals’ did afterwards, with how sure that is.</p></article><article class="fcard"><div class="no"><span>06</span><i>●</i></div><div class="art"><div class="bars" data-bars></div></div><h3>Competitor history</h3><p>Who gained and who lost share across every scan of the same business and keyword, and who held #1 at each point.</p></article><article class="fcard"><div class="no"><span>07</span><i>●</i></div><div class="art"><div class="askbox" style="border-color:rgba(255,42,46,.5)"><div style="color:#FF2A2E;letter-spacing:.14em;font-size:12px">⚠ ALERT</div><div style="margin-top:8px;font-size:12px;line-height:1.6;color:#ddd">LSOV slid 41% → 33% over 4 scans.<br>New in the top 3: Lakeside Dentistry.</div></div></div><h3>Alerts that look further back</h3><p>A slow slide in LSOV over several scans, and a business new to the top 3, flagged as soon as a scan finds them.</p></article><article class="fcard"><div class="no"><span>08</span><i>●</i></div><div class="art"><div class="askbox" style="font-size:12px;line-height:1.8"><span style="color:#E8A33D">POST</span> https://you.example/hook<br><span style="color:#666">signature</span> <span style="color:#4AE08A">✓ verified</span><br><span style="color:#666">status</span> 200</div></div><h3>Results into your own systems</h3><p>A signed webhook posts each finished scan and scheduled report to your address, retried for up to about 15 hours if it does not answer.</p></article><article class="fcard"><div class="no"><span>09</span><i>●</i></div><div class="art"><div style="font-weight:900;font-stretch:125%;font-size:120px;line-height:1;color:transparent;-webkit-text-stroke:1.5px #FF2A2E">18</div></div><h3>Your AI assistant, connected</h3><p>An API key lets an AI assistant you already use read your scans, trends, summaries and competitors directly, through 18 tools.</p></article></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="takedown">
+  <div class="eyebrow reveal"><b>04</b> What if a rival closed?</div>
+  <h2 class="reveal">Know exactly<br><span class="r">who to beat.</span></h2>
+  <p class="body reveal">Take a competitor off the map and see how much of it would be yours. Eagle Eye projects LSOV, ARP and ATRP from the scan you already have, for up to 10 rivals at once, with nothing charged. The rival worth fighting is the one whose absence moves your numbers most.</p>
+  <div class="takedown">
+    <div class="tkgrid reveal" id="tkGrid"></div>
+    <div class="reveal">
+      <div id="tkRivals"></div>
+      <div class="tkstats"><div>LSOV<b id="tkL">0%</b></div><div>ATRP<b id="tkA">-</b></div></div>
+      <p class="note">Illustrative grid. In the product the projection runs on your own scan.</p>
+    </div>
+  </div>
+</section>
+<section class="block" id="racesec">
+  <div class="race-wrap">
+    <div>
+      <div class="eyebrow reveal"><b>05</b> Competitor history</div>
+      <h2 class="reveal">Watch the map<br><span class="r">change hands.</span></h2>
+      <p class="body reveal">Every scan of the same business and keyword shows who gained share and who lost it. Log what you changed and see whether your climb beat your rivals'.</p>
+      <p class="note reveal">Illustrative scans. LSOV = share of grid points in the top 3.</p>
+    </div>
+    <div class="reveal">
+      <div class="racehead"><span>SCAN <b id="raceScan">01</b></span><span id="raceNote">Before</span></div>
+      <div class="race" id="race" aria-label="Animated chart: share of the map by competitor across eight scans"></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="proof">
+  <div class="eyebrow reveal"><b>06</b> Two sweeps are evidence</div>
+  <h2 class="reveal">One scan is a snapshot.<br><span class="r">Two are proof.</span></h2>
+  <p class="body reveal">Compare two sweeps of the same grid, point by point. A business that stopped showing up did not fall 15 places. It disappeared, and Eagle Eye says so. Drag the line.</p>
+  <div class="ba reveal" id="ba">
+    <canvas id="baBefore"></canvas><canvas id="baAfter" class="after"></canvas>
+    <span class="tag" style="left:18px">BEFORE</span><span class="tag" style="right:18px">AFTER</span>
+    <div class="handle" id="baH"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--green-hi)"></i>improved</span><span><i style="background:var(--red-hi)"></i>worsened</span>
+    <span><i style="background:#fff"></i>entered</span><span><i style="background:#555;outline:1px solid var(--red-hi)"></i>lost</span><span><i style="background:#2a2a2a"></i>held</span>
+  </div>
+</section>
+<section class="block">
+  <div class="eyebrow reveal"><b>07</b> Beyond the heat map</div>
+  <h2 class="reveal">Every tracker draws the map.<br><span class="r">Eagle Eye reads it.</span></h2>
+  <div class="vs reveal">
+    <div class="vs-col"><h5>Where most grid trackers stop</h5><ul><li>A heat map of your rank</li><li>An average rank number</li><li>A list of who else showed up</li></ul></div>
+    <div class="vs-col on"><h5>Where Eagle Eye keeps going</h5><ul><li>The rival that beats you at each point, by name</li><li>Your numbers if up to 10 rivals closed, free</li><li>Plain questions answered from the scan</li><li>Did your change move you more than your rivals?</li><li>Grids up to 21×21, with water points left uncharged</li><li>Signed webhooks and an AI-assistant connection</li></ul></div>
+  </div>
+  <p style="margin-top:26px"><a class="btn line" href="compare.html">See the full comparison →</a></p>
+</section>
+<section class="block">
+  <div class="eyebrow reveal"><b>08</b> Where we measure</div>
+  <h2 class="reveal">Your city.<br><span class="stroke">Street by street.</span></h2>
+  <div class="cards"><a class="lcard reveal" href="locations/new-york.html"><span class="st">NY</span><h3>New York</h3><p>Midtown · Lower Manhattan · Brooklyn Heights</p><span class="go">See the New York grid →</span></a><a class="lcard reveal" href="locations/los-angeles.html"><span class="st">CA</span><h3>Los Angeles</h3><p>Downtown · Santa Monica · Hollywood</p><span class="go">See the Los Angeles grid →</span></a><a class="lcard reveal" href="locations/chicago.html"><span class="st">IL</span><h3>Chicago</h3><p>The Loop · River North · Lincoln Park</p><span class="go">See the Chicago grid →</span></a><a class="lcard reveal" href="locations/houston.html"><span class="st">TX</span><h3>Houston</h3><p>Downtown · Midtown · The Heights</p><span class="go">See the Houston grid →</span></a><a class="lcard reveal" href="locations/phoenix.html"><span class="st">AZ</span><h3>Phoenix</h3><p>Downtown · Arcadia · Camelback East</p><span class="go">See the Phoenix grid →</span></a><a class="lcard reveal" href="locations/dallas.html"><span class="st">TX</span><h3>Dallas</h3><p>Downtown · Uptown · Deep Ellum</p><span class="go">See the Dallas grid →</span></a><a class="lcard reveal" href="locations/austin.html"><span class="st">TX</span><h3>Austin</h3><p>Downtown · South Congress · East Austin</p><span class="go">See the Austin grid →</span></a><a class="lcard reveal" href="locations/miami.html"><span class="st">FL</span><h3>Miami</h3><p>Brickell · Downtown · Wynwood</p><span class="go">See the Miami grid →</span></a></div>
+  <p style="margin-top:26px"><a class="btn line" href="locations/index.html">All locations →</a></p>
+</section>
+<section class="block">
+  <div class="eyebrow reveal"><b>09</b> Your full audit</div>
+  <h2 class="reveal">Numbers first.<br><span class="r">Then we talk.</span></h2>
+  <div class="steps">
+    <div class="step reveal"><h3>Send your email</h3><p>That is the only field.</p></div>
+    <div class="step reveal"><h3>We scan you</h3><p>Your business, on your most important search phrases, across a grid of your area.</p></div>
+    <div class="step reveal"><h3>You see the map</h3><p>Where you hold the top 3, where you do not, and who takes those streets.</p></div>
+    <div class="step reveal"><h3>Straight answer</h3><p>If the numbers show room to grow, we show you where. If they do not, we say so.</p></div>
+  </div>
+</section>
+<section class="block" style="padding-top:0"><div class="eyebrow reveal"><b>10</b> Questions</div><div class="faq"><details><summary>What is a Google Maps rank tracker?</summary><p>A tool that records where a business appears in Google Maps results for a search phrase. Eagle Eye runs that search from every point of a grid around the business, from 3×3 to 21×21 points, so you see your rank street by street instead of from one spot.</p></details><details><summary>Why is my map pack rank different on every street?</summary><p>Google ranks local results partly by how close the searcher is. A customer a mile north sees a different top 3 from one a mile south. One search from your desk shows one of those maps; a grid shows all of them.</p></details><details><summary>How is Eagle Eye different from other grid rank trackers?</summary><p>Most grid trackers stop at the heat map. Eagle Eye also names the business that beats you at each point, projects your numbers if up to 10 rivals closed, answers plain questions about a scan, checks whether a change you made moved your share more than your rivals, and posts results to your own systems.</p></details><details><summary>Does Eagle Eye use AI?</summary><p>The Ask the map answers come from the scan’s own points, not from an AI model, so the same question gets the same answer every time. If your team uses an AI assistant, an API key lets it read your scans, trends and competitors through 18 tools.</p></details><details><summary>What is in the full audit?</summary><p>We scan your business on your most important search phrases across a grid of your area, then show you three things: where you are in the top 3, where you are not, and which business takes those streets instead.</p></details><details><summary>Does it track Apple Maps too?</summary><p>Yes. Every scan can run on Google Maps or Apple Maps.</p></details></div></section>
+<div class="cta-band reveal">
+  <div><h2>The top three is<br>where the money is.</h2><p class="cta-sub">See which streets put you there, and which ones hand your customers to someone else.</p></div>
+  <form class="audit dark" action="access.html" method="get">
+    <label class="sr" for="ae-dark">Work email</label>
+    <input id="ae-dark" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form>
+</div>
+<div class="foot-cols">
+  <div><a class="brand" href="index.html" style="display:flex"><img src="assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a><p class="note" style="max-width:320px;line-height:1.7">Street-by-street rank tracking on Google Maps and Apple Maps. An SGEN product.</p></div>
+  <div><h5>PRODUCT</h5><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="integrations.html">Integrations</a><a href="pricing.html">Pricing</a></div>
+  <div><h5>WIN</h5><a href="glossary.html">Glossary</a><a href="beat-competitors.html">Beat competitors</a><a href="compare.html">Compare</a><a href="locations/index.html">Locations</a></div>
+  <div><h5>ACCOUNT</h5><a href="access.html">Get my full audit</a><a href="https://eagleeye.sgen.com/app/">Sign in</a></div>
+</div>
+<footer><span>EAGLE EYE · AN SGEN PRODUCT</span><span>eagleeye.sgen.com</span></footer>
+<script>window.EE_PAGE={};</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Eagle Eye
+
+> Eagle Eye is a local rank tracker by SGEN. It searches Google Maps and Apple Maps for a keyword from every point of a grid (3×3 to 21×21) around a business and reports where it ranks at each point, three summary numbers (LSOV, ARP, ATRP), and the competitors that beat it.
+
+Access is by invitation. Sign-in: https://eagleeye.sgen.com/app/
+
+## Product
+- [Google Maps Rank Tracker: see your rank on every street | Eagle Eye](https://eagleeye.sgen.com/): Eagle Eye is a local rank tracker for Google Maps and Apple Maps. See where you rank in the map pack from every street around your business, and which rival takes the customers you miss.
+- [How local grid rank tracking works: LSOV, ARP and ATRP | Eagle Eye](https://eagleeye.sgen.com/how-it-works.html): How a geo-grid scan works, what LSOV, ARP and ATRP measure, and why distance explains one keyword and not another.
+- [Local rank tracker features: competitor maps, What if, alerts | Eagle Eye](https://eagleeye.sgen.com/features.html): Scans on Google and Apple Maps, campaigns, branded reports, alerts, Ask the map, What if a rival closed, Did it work, competitor history, webhooks and an AI assistant connection.
+- [How to beat local competitors on Google Maps | Eagle Eye](https://eagleeye.sgen.com/beat-competitors.html): Find the rival worth beating, see where they beat you, close the gaps on your map card and catch new competitors the day they arrive.
+- [Eagle Eye vs Local Falcon, BrightLocal and Whitespark](https://eagleeye.sgen.com/compare.html): How Eagle Eye compares with other geo-grid rank trackers, feature by feature, with sources.
+- [Eagle Eye integrations: webhooks, Slack, API keys and MCP](https://eagleeye.sgen.com/integrations.html): Signed webhooks, Slack messages, API keys and an MCP server with 18 tools for the AI assistant you already use.
+- [Local rank tracker pricing: one credit per grid point | Eagle Eye](https://eagleeye.sgen.com/pricing.html): One credit per grid point searched, from a balance your organisation shares on a monthly plan. Points over water are not charged.
+- [Get your full local rank audit | Eagle Eye](https://eagleeye.sgen.com/access.html): Send your email and we scan your business across a grid of your area on Google Maps: where you hold the top 3, where you do not, and who takes those streets.
+- [Local rank tracking glossary: LSOV, ARP, ATRP and geo-grids](https://eagleeye.sgen.com/glossary.html): Plain definitions of geo-grid rank tracking terms: LSOV, ARP, ATRP, grid points, not found, proximity contests and more.
+
+## Locations
+- [Local rank tracking by city: Eagle Eye locations](https://eagleeye.sgen.com/locations/): Street-by-street Google Maps and Apple Maps rank tracking in 12 US cities, from New York to San Diego.
+- [Google Maps rank tracking in New York, NY | Eagle Eye](https://eagleeye.sgen.com/locations/new-york.html): See where your business ranks on Google Maps and Apple Maps on every street of New York, from Midtown to Harlem, and who beats you there.
+- [Google Maps rank tracking in Los Angeles, CA | Eagle Eye](https://eagleeye.sgen.com/locations/los-angeles.html): See where your business ranks on Google Maps and Apple Maps on every street of Los Angeles, from Downtown to Venice, and who beats you there.
+- [Google Maps rank tracking in Chicago, IL | Eagle Eye](https://eagleeye.sgen.com/locations/chicago.html): See where your business ranks on Google Maps and Apple Maps on every street of Chicago, from The Loop to Hyde Park, and who beats you there.
+- [Google Maps rank tracking in Houston, TX | Eagle Eye](https://eagleeye.sgen.com/locations/houston.html): See where your business ranks on Google Maps and Apple Maps on every street of Houston, from Downtown to Rice Village, and who beats you there.
+- [Google Maps rank tracking in Phoenix, AZ | Eagle Eye](https://eagleeye.sgen.com/locations/phoenix.html): See where your business ranks on Google Maps and Apple Maps on every street of Phoenix, from Downtown to Maryvale, and who beats you there.
+- [Google Maps rank tracking in Dallas, TX | Eagle Eye](https://eagleeye.sgen.com/locations/dallas.html): See where your business ranks on Google Maps and Apple Maps on every street of Dallas, from Downtown to Lakewood, and who beats you there.
+- [Google Maps rank tracking in Austin, TX | Eagle Eye](https://eagleeye.sgen.com/locations/austin.html): See where your business ranks on Google Maps and Apple Maps on every street of Austin, from Downtown to Zilker, and who beats you there.
+- [Google Maps rank tracking in Miami, FL | Eagle Eye](https://eagleeye.sgen.com/locations/miami.html): See where your business ranks on Google Maps and Apple Maps on every street of Miami, from Brickell to Coconut Grove, and who beats you there.
+- [Google Maps rank tracking in Atlanta, GA | Eagle Eye](https://eagleeye.sgen.com/locations/atlanta.html): See where your business ranks on Google Maps and Apple Maps on every street of Atlanta, from Midtown to Virginia-Highland, and who beats you there.
+- [Google Maps rank tracking in Denver, CO | Eagle Eye](https://eagleeye.sgen.com/locations/denver.html): See where your business ranks on Google Maps and Apple Maps on every street of Denver, from Downtown to RiNo, and who beats you there.
+- [Google Maps rank tracking in Seattle, WA | Eagle Eye](https://eagleeye.sgen.com/locations/seattle.html): See where your business ranks on Google Maps and Apple Maps on every street of Seattle, from Downtown to Ballard, and who beats you there.
+- [Google Maps rank tracking in San Diego, CA | Eagle Eye](https://eagleeye.sgen.com/locations/san-diego.html): See where your business ranks on Google Maps and Apple Maps on every street of San Diego, from Downtown to Pacific Beach, and who beats you there.
+
+## Optional
+- [Full text for language models](https://eagleeye.sgen.com/llms-full.txt)

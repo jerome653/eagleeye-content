@@ -1,0 +1,3 @@
+# Preview copy. Not for indexing.
+User-agent: *
+Disallow: /

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local rank tracker pricing: one credit per grid point | Eagle Eye</title>
+<meta name="description" content="One credit per grid point searched, from a balance your organisation shares on a monthly plan. Points over water are not charged.">
+<link rel="canonical" href="https://eagleeye.sgen.com/pricing.html">
+<meta property="og:title" content="Local rank tracker pricing: one credit per grid point | Eagle Eye">
+<meta property="og:description" content="One credit per grid point searched, from a balance your organisation shares on a monthly plan. Points over water are not charged.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eagleeye.sgen.com/pricing.html">
+<meta property="og:site_name" content="Eagle Eye">
+<meta property="og:image" content="https://eagleeye.sgen.com/assets/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local rank tracker pricing: one credit per grid point | Eagle Eye">
+<meta name="twitter:description" content="One credit per grid point searched, from a balance your organisation shares on a monthly plan. Points over water are not charged.">
+<meta name="twitter:image" content="https://eagleeye.sgen.com/assets/og/home.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050505">
+<link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Eagle Eye","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://eagleeye.sgen.com","publisher":{"@type":"Organization","name":"SGEN"},"description":"Google Maps and Apple Maps rank tracker that measures local rank from every point of a grid around a business."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Eagle Eye use AI to answer my questions?","acceptedAnswer":{"@type":"Answer","text":"No. Ask the map matches your question against the kinds it understands and answers from the scan’s own points, so the same question always gets the same answer and nothing is sent to an AI service. If you use an AI assistant of your own, an API key lets it read your scans."}},{"@type":"Question","name":"What if a scheduled scan runs out of credits?","acceptedAnswer":{"@type":"Answer","text":"It still runs, so no point in your history is missed, but the result stays locked until you top up or subscribe. Up to 5 scans can wait locked at once, for 30 days."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://eagleeye.sgen.com/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://eagleeye.sgen.com/pricing.html"}]}</script>
+</head>
+<body>
+<div id="glow"></div>
+<nav id="nav">
+  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a>
+  <div class="links"><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="beat-competitors.html">Beat competitors</a><a href="compare.html">Compare</a><a href="locations/index.html">Locations</a><a href="pricing.html" class="on">Pricing</a></div>
+  <a class="btn line sm" href="https://eagleeye.sgen.com/app/">Sign in</a>
+  <a class="btn red sm" href="access.html">Get my audit</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"></button>
+</nav>
+
+<header class="phero">
+  <div class="crumbs"><a href="index.html">Home</a> / Pricing</div>
+  <div class="kicker" style="margin-top:22px">Credits</div>
+  <h1>Pay for points.<br><span class="r">Nothing else.</span></h1>
+  <p class="lede">One credit per grid point searched, from a balance your whole organisation shares on a monthly plan.</p>
+  <div class="hero-cta" style="position:relative"><form class="audit phero" action="access.html" method="get">
+    <label class="sr" for="ae-phero">Work email</label>
+    <input id="ae-phero" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form></div>
+</header>
+<aside class="facts-box" aria-label="Key facts"><h2>KEY FACTS</h2><ul><li>One credit per grid point searched: 7×7 = 49, 13×13 = 169, 21×21 = 441.</li><li>Credits come from a monthly plan balance shared by the organisation.</li><li>Switched-off points are never charged; What if projections are free.</li><li>A scheduled scan with an empty balance still runs and unlocks once the balance is refilled.</li></ul></aside>
+<section class="block" id="credits">
+  <div class="credit">
+    <div>
+      <p class="body reveal">Pick a grid from 3×3 to 21×21.</p>
+      <input type="range" id="gs" min="3" max="21" step="2" value="13" aria-label="Grid size">
+      <div class="big"><span id="gsN">169</span><small id="gsL">CREDITS · 13×13 GRID</small></div>
+      <div style="margin-top:22px"><span class="switch" id="lake" role="switch" aria-checked="false" tabindex="0"><i></i>Switch off the points over water</span></div>
+      <div class="facts">
+        <div><b>01</b>Points you switch off before a sweep, like a lake, are never searched and never charged.</div>
+        <div><b>02</b>Out of credits? A scheduled scan still runs, so your history has no gap. The result unlocks when you top up.</div>
+        <div><b>03</b>Projections like "what if a rival closed?" use the scan you already have, with nothing charged.</div>
+      </div>
+    </div>
+    <div class="gridcalc reveal" id="gc"></div>
+  </div>
+</section>
+<section class="block" style="padding-top:0"><div class="eyebrow reveal"><b>02</b> Questions</div><div class="faq"><details><summary>Does Eagle Eye use AI to answer my questions?</summary><p>No. Ask the map matches your question against the kinds it understands and answers from the scan’s own points, so the same question always gets the same answer and nothing is sent to an AI service. If you use an AI assistant of your own, an API key lets it read your scans.</p></details><details><summary>What if a scheduled scan runs out of credits?</summary><p>It still runs, so no point in your history is missed, but the result stays locked until you top up or subscribe. Up to 5 scans can wait locked at once, for 30 days.</p></details><details><summary>Can results go straight into our own tools?</summary><p>Yes. Set a webhook and each finished scan and scheduled report is posted to your https address, signed so you can check it came from Eagle Eye. API keys let your own code start scans and read results.</p></details><details><summary>Can I track many locations at once?</summary><p>Yes. A campaign puts many locations and keywords on one schedule, run once or on a repeat, with branded reports and rank-change alerts.</p></details></div></section>
+<div class="cta-band reveal">
+  <div><h2>The top three is<br>where the money is.</h2><p class="cta-sub">See which streets put you there, and which ones hand your customers to someone else.</p></div>
+  <form class="audit dark" action="access.html" method="get">
+    <label class="sr" for="ae-dark">Work email</label>
+    <input id="ae-dark" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form>
+</div>
+<div class="foot-cols">
+  <div><a class="brand" href="index.html" style="display:flex"><img src="assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a><p class="note" style="max-width:320px;line-height:1.7">Street-by-street rank tracking on Google Maps and Apple Maps. An SGEN product.</p></div>
+  <div><h5>PRODUCT</h5><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="integrations.html">Integrations</a><a href="pricing.html">Pricing</a></div>
+  <div><h5>WIN</h5><a href="glossary.html">Glossary</a><a href="beat-competitors.html">Beat competitors</a><a href="compare.html">Compare</a><a href="locations/index.html">Locations</a></div>
+  <div><h5>ACCOUNT</h5><a href="access.html">Get my full audit</a><a href="https://eagleeye.sgen.com/app/">Sign in</a></div>
+</div>
+<footer><span>EAGLE EYE · AN SGEN PRODUCT</span><span>eagleeye.sgen.com</span></footer>
+<script>window.EE_PAGE={};</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

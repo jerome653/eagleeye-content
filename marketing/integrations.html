@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eagle Eye integrations: webhooks, Slack, API keys and MCP</title>
+<meta name="description" content="Signed webhooks, Slack messages, API keys and an MCP server with 18 tools for the AI assistant you already use.">
+<link rel="canonical" href="https://eagleeye.sgen.com/integrations.html">
+<meta property="og:title" content="Eagle Eye integrations: webhooks, Slack, API keys and MCP">
+<meta property="og:description" content="Signed webhooks, Slack messages, API keys and an MCP server with 18 tools for the AI assistant you already use.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eagleeye.sgen.com/integrations.html">
+<meta property="og:site_name" content="Eagle Eye">
+<meta property="og:image" content="https://eagleeye.sgen.com/assets/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eagle Eye integrations: webhooks, Slack, API keys and MCP">
+<meta name="twitter:description" content="Signed webhooks, Slack messages, API keys and an MCP server with 18 tools for the AI assistant you already use.">
+<meta name="twitter:image" content="https://eagleeye.sgen.com/assets/og/home.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050505">
+<link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Eagle Eye","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://eagleeye.sgen.com","publisher":{"@type":"Organization","name":"SGEN"},"description":"Google Maps and Apple Maps rank tracker that measures local rank from every point of a grid around a business."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://eagleeye.sgen.com/"},{"@type":"ListItem","position":2,"name":"Integrations","item":"https://eagleeye.sgen.com/integrations.html"}]}</script>
+</head>
+<body>
+<div id="glow"></div>
+<nav id="nav">
+  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a>
+  <div class="links"><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="beat-competitors.html">Beat competitors</a><a href="compare.html">Compare</a><a href="locations/index.html">Locations</a><a href="pricing.html">Pricing</a></div>
+  <a class="btn line sm" href="https://eagleeye.sgen.com/app/">Sign in</a>
+  <a class="btn red sm" href="access.html">Get my audit</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"></button>
+</nav>
+
+<header class="phero">
+  <div class="crumbs"><a href="index.html">Home</a> / Integrations</div>
+  <div class="kicker" style="margin-top:22px">Into your stack</div>
+  <h1>Results go<br><span class="r">where you work.</span></h1>
+  <p class="lede">Every finished scan can leave Eagle Eye the moment it is done.</p>
+  <div class="hero-cta" style="position:relative"><form class="audit phero" action="access.html" method="get">
+    <label class="sr" for="ae-phero">Work email</label>
+    <input id="ae-phero" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form></div>
+</header>
+<aside class="facts-box" aria-label="Key facts"><h2>KEY FACTS</h2><ul><li>Each finished scan and scheduled report can be posted to your https address, signed with your secret.</li><li>Unanswered posts are retried for about 15 hours.</li><li>Posts can go to a Slack channel instead.</li><li>An MCP server gives your AI assistant 18 tools over your scans.</li></ul></aside>
+<section class="block">
+  <div class="connect">
+    <div class="term reveal"><div class="bar"><i></i><i></i><i></i><span>WEBHOOK</span></div>
+<pre><span class="c"># each finished scan and scheduled report</span>
+POST <span class="y">https://your-address</span>
+<span class="g">signed</span> with your secret
+<span class="c"># no answer? retried for about 15 hours</span></pre><h4>Signed webhooks</h4></div>
+    <div class="term reveal"><div class="bar"><i></i><i></i><i></i><span>SLACK</span></div>
+<pre><span class="c"># choose "Slack message"</span>
+paste a Slack incoming-webhook address
+<span class="g">each finished scan</span> lands in the channel</pre><h4>Slack</h4></div>
+    <div class="term reveal"><div class="bar"><i></i><i></i><i></i><span>MCP · 18 TOOLS</span></div>
+<pre><span class="c">you ›</span> who beats me on the east side?
+<span class="c">assistant ›</span> <span class="g">ask the map</span>
+<span class="c">assistant ›</span> <span class="g">the summary</span>, <span class="g">the trends</span>
+<span class="c">assistant ›</span> <span class="g">what if</span>, <span class="g">the lift</span> …</pre><h4>Your AI assistant</h4></div>
+  </div>
+</section>
+<section class="block" style="padding-top:0">
+  <div class="eyebrow reveal"><b>01</b> Setting up a webhook</div>
+  <div class="steps">
+    <div class="step reveal"><h3>Set the address</h3><p>Owners and admins set it in Settings. Everyone in the organisation sees it.</p></div>
+    <div class="step reveal"><h3>Store the secret</h3><p>The signing secret is shown once, when the webhook is set or the secret is rotated.</p></div>
+    <div class="step reveal"><h3>Check the signature</h3><p>Each post is signed, so your system can check it came from Eagle Eye.</p></div>
+    <div class="step reveal"><h3>Know the limits</h3><p>Only scans finished after the webhook is set are sent. A locked scan sends no figures. Private-network addresses are refused.</p></div>
+  </div>
+  <p class="note">API keys carry their own rights and charges. Members, invites, keys, billing, schedules and webhooks need a signed-in person, so the assistant has no tool for them.</p>
+</section>
+<div class="cta-band reveal">
+  <div><h2>The top three is<br>where the money is.</h2><p class="cta-sub">See which streets put you there, and which ones hand your customers to someone else.</p></div>
+  <form class="audit dark" action="access.html" method="get">
+    <label class="sr" for="ae-dark">Work email</label>
+    <input id="ae-dark" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form>
+</div>
+<div class="foot-cols">
+  <div><a class="brand" href="index.html" style="display:flex"><img src="assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a><p class="note" style="max-width:320px;line-height:1.7">Street-by-street rank tracking on Google Maps and Apple Maps. An SGEN product.</p></div>
+  <div><h5>PRODUCT</h5><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="integrations.html">Integrations</a><a href="pricing.html">Pricing</a></div>
+  <div><h5>WIN</h5><a href="glossary.html">Glossary</a><a href="beat-competitors.html">Beat competitors</a><a href="compare.html">Compare</a><a href="locations/index.html">Locations</a></div>
+  <div><h5>ACCOUNT</h5><a href="access.html">Get my full audit</a><a href="https://eagleeye.sgen.com/app/">Sign in</a></div>
+</div>
+<footer><span>EAGLE EYE · AN SGEN PRODUCT</span><span>eagleeye.sgen.com</span></footer>
+<script>window.EE_PAGE={};</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

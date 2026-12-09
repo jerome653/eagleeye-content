@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Maps rank tracking in Los Angeles, CA | Eagle Eye</title>
+<meta name="description" content="See where your business ranks on Google Maps and Apple Maps on every street of Los Angeles, from Downtown to Venice, and who beats you there.">
+<link rel="canonical" href="https://eagleeye.sgen.com/locations/los-angeles.html">
+<meta property="og:title" content="Google Maps rank tracking in Los Angeles, CA | Eagle Eye">
+<meta property="og:description" content="See where your business ranks on Google Maps and Apple Maps on every street of Los Angeles, from Downtown to Venice, and who beats you there.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eagleeye.sgen.com/locations/los-angeles.html">
+<meta property="og:site_name" content="Eagle Eye">
+<meta property="og:image" content="https://eagleeye.sgen.com/assets/og/los-angeles.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Maps rank tracking in Los Angeles, CA | Eagle Eye">
+<meta name="twitter:description" content="See where your business ranks on Google Maps and Apple Maps on every street of Los Angeles, from Downtown to Venice, and who beats you there.">
+<meta name="twitter:image" content="https://eagleeye.sgen.com/assets/og/los-angeles.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050505">
+<link rel="alternate" type="text/plain" title="LLM summary" href="../llms.txt">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Eagle Eye","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://eagleeye.sgen.com","publisher":{"@type":"Organization","name":"SGEN"},"description":"Google Maps and Apple Maps rank tracker that measures local rank from every point of a grid around a business."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Local rank tracking in Los Angeles","serviceType":"Local rank tracking","provider":{"@type":"Organization","name":"SGEN"},"areaServed":{"@type":"City","name":"Los Angeles, CA","geo":{"@type":"GeoCoordinates","latitude":34.0522,"longitude":-118.2437}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Eagle Eye track rankings in Los Angeles?","acceptedAnswer":{"@type":"Answer","text":"It lays a grid of points over the part of Los Angeles you choose, from 3×3 to 21×21, and searches Google Maps or Apple Maps for your keyword from every point. You see where you rank at each one, across Downtown, Santa Monica, Hollywood and beyond."}},{"@type":"Question","name":"Why does my rank change across Los Angeles?","acceptedAnswer":{"@type":"Answer","text":"The map ranks businesses differently depending on where the searcher stands. A customer in Downtown and one in Silver Lake can see different top 3 results for the same search. Eagle Eye also measures how much of that difference distance explains, and how much is down to the competition."}},{"@type":"Question","name":"What about points over Santa Monica Bay?","acceptedAnswer":{"@type":"Answer","text":"Switch them off before the sweep. Points that are switched off are never searched and never charged."}},{"@type":"Question","name":"Can I track several Los Angeles locations at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. A campaign puts many locations and keywords on one schedule, with branded reports and alerts when a new business enters the top 3."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Locations","item":"https://eagleeye.sgen.com/locations/"},{"@type":"ListItem","position":2,"name":"Los Angeles","item":"https://eagleeye.sgen.com/locations/los-angeles.html"}]}</script>
+</head>
+<body>
+<div id="glow"></div>
+<nav id="nav">
+  <a class="brand" href="../index.html"><img src="../assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a>
+  <div class="links"><a href="../how-it-works.html">How it works</a><a href="../features.html">Features</a><a href="../beat-competitors.html">Beat competitors</a><a href="../compare.html">Compare</a><a href="../locations/index.html" class="on">Locations</a><a href="../pricing.html">Pricing</a></div>
+  <a class="btn line sm" href="https://eagleeye.sgen.com/app/">Sign in</a>
+  <a class="btn red sm" href="../access.html">Get my audit</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"></button>
+</nav>
+
+<header id="hero">
+  <canvas id="city" aria-label="An animated grid sweep over a city map, coloured by rank"></canvas>
+  <div class="probe" id="probe"></div>
+  <aside class="hud" aria-hidden="true">
+    <div class="t"><span>Live sweep</span><span id="hudPts">0</span></div>
+    <div class="row"><span>LSOV</span><b id="hudL">0%</b></div>
+    <div class="row"><span>ARP</span><b id="hudA">-</b></div>
+    <div class="row"><span>ATRP</span><b id="hudT">-</b></div>
+    <div class="bar"><i id="hudBar"></i></div>
+  </aside>
+  <div class="hero-copy">
+    <div class="kicker">Los Angeles, CA · 34.0522°, -118.2437°</div>
+    <h1>Own the map<br>in <span class="r">Los Angeles.</span></h1>
+    <p class="lede">Your customers in Downtown and Hollywood do not see the same map. Eagle Eye searches from every point of a grid across Los Angeles and shows where you rank on each one, and who beats you there.</p>
+    <div class="hero-cta"><form class="audit hero" action="../access.html" method="get">
+    <label class="sr" for="ae-hero">Work email</label>
+    <input id="ae-hero" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form></div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</header>
+<aside class="facts-box" aria-label="Key facts"><h2>KEY FACTS</h2><ul><li>Eagle Eye tracks Google Maps and Apple Maps rankings across Los Angeles, CA from every point of a grid.</li><li>It shows how your rank changes between areas such as Downtown, Santa Monica, Hollywood.</li><li>Points over Santa Monica Bay can be switched off before the sweep and are never charged.</li><li>It names the rivals that beat you at each point and projects your numbers without them.</li></ul></aside>
+<div class="crumbs" style="padding:18px var(--pad);border-bottom:1px solid var(--hair)"><a href="../index.html">Home</a> / <a href="index.html">Locations</a> / Los Angeles</div>
+<section class="block">
+  <div class="split">
+    <div>
+      <div class="eyebrow reveal"><b>01</b> Los Angeles, point by point</div>
+      <h2 class="reveal">One city.<br><span class="stroke">Many markets.</span></h2>
+      <p class="body reveal">A business can hold the top 3 in Downtown and be missing from the top 20 a few streets away. A single rank check from your desk hides that. A grid across Los Angeles shows it. Points over Santa Monica Bay can be switched off before the sweep, so they are never searched and never charged.</p>
+      <div class="hoods reveal"><span>Downtown</span><span>Santa Monica</span><span>Hollywood</span><span>Silver Lake</span><span>Koreatown</span><span>Venice</span></div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Searches people run in Los Angeles</div>
+      <div class="kwlist"><div><span>"dentist near me"</span><span>3×3 · 9 credits</span></div><div><span>"plumber near me"</span><span>7×7 · 49 credits</span></div><div><span>"personal injury lawyer near me"</span><span>9×9 · 81 credits</span></div><div><span>"roofer near me"</span><span>13×13 · 169 credits</span></div><div><span>"med spa near me"</span><span>15×15 · 225 credits</span></div><div><span>"HVAC repair near me"</span><span>21×21 · 441 credits</span></div></div>
+      <p class="note">Example grid sizes, one credit per point.</p>
+    </div>
+  </div>
+</section>
+<section class="block" id="takedown">
+  <div class="eyebrow reveal"><b>02</b> What if a rival closed?</div>
+  <h2 class="reveal">Know exactly<br><span class="r">who to beat.</span></h2>
+  <p class="body reveal">Take a competitor off the map and see how much of it would be yours. Eagle Eye projects LSOV, ARP and ATRP from the scan you already have, for up to 10 rivals at once, with nothing charged. The rival worth fighting is the one whose absence moves your numbers most. Try it on a Los Angeles grid below.</p>
+  <div class="takedown">
+    <div class="tkgrid reveal" id="tkGrid"></div>
+    <div class="reveal">
+      <div id="tkRivals"></div>
+      <div class="tkstats"><div>LSOV<b id="tkL">0%</b></div><div>ATRP<b id="tkA">-</b></div></div>
+      <p class="note">Illustrative grid. In the product the projection runs on your own scan.</p>
+    </div>
+  </div>
+</section>
+<section class="block" style="padding-top:0">
+  <div class="eyebrow reveal"><b>03</b> Ask the map</div>
+  <div class="split">
+    <h2 class="reveal">Ask about<br><span class="r">Los Angeles.</span></h2>
+    <div class="fcard reveal" style="height:300px"><div class="no"><span>ASK THE MAP</span><i>●</i></div><div class="art" style="height:55%"><div class="askbox"><div class="q" data-ask></div><div class="a"></div></div></div></div>
+  </div>
+  <p class="note">Illustrative answers. Ask the map answers from your own scan's points.</p>
+</section>
+<section class="block" style="padding-top:0"><div class="eyebrow reveal"><b>04</b> Los Angeles questions</div><div class="faq"><details><summary>How does Eagle Eye track rankings in Los Angeles?</summary><p>It lays a grid of points over the part of Los Angeles you choose, from 3×3 to 21×21, and searches Google Maps or Apple Maps for your keyword from every point. You see where you rank at each one, across Downtown, Santa Monica, Hollywood and beyond.</p></details><details><summary>Why does my rank change across Los Angeles?</summary><p>The map ranks businesses differently depending on where the searcher stands. A customer in Downtown and one in Silver Lake can see different top 3 results for the same search. Eagle Eye also measures how much of that difference distance explains, and how much is down to the competition.</p></details><details><summary>What about points over Santa Monica Bay?</summary><p>Switch them off before the sweep. Points that are switched off are never searched and never charged.</p></details><details><summary>Can I track several Los Angeles locations at once?</summary><p>Yes. A campaign puts many locations and keywords on one schedule, with branded reports and alerts when a new business enters the top 3.</p></details></div></section>
+<section class="block" style="padding-top:0">
+  <div class="eyebrow reveal"><b>05</b> Nearby</div>
+  <div class="cards"><a class="lcard reveal" href="san-diego.html"><span class="st">CA</span><h3>San Diego</h3><p>Downtown · Gaslamp Quarter · Little Italy</p><span class="go">See the grid →</span></a><a class="lcard reveal" href="phoenix.html"><span class="st">AZ</span><h3>Phoenix</h3><p>Downtown · Arcadia · Camelback East</p><span class="go">See the grid →</span></a><a class="lcard reveal" href="denver.html"><span class="st">CO</span><h3>Denver</h3><p>Downtown · LoDo · Capitol Hill</p><span class="go">See the grid →</span></a><a class="lcard reveal" href="seattle.html"><span class="st">WA</span><h3>Seattle</h3><p>Downtown · Capitol Hill · South Lake Union</p><span class="go">See the grid →</span></a></div>
+</section>
+<div class="cta-band reveal">
+  <div><h2>The top three is<br>where the money is.</h2><p class="cta-sub">See which streets put you there, and which ones hand your customers to someone else.</p></div>
+  <form class="audit dark" action="../access.html" method="get">
+    <label class="sr" for="ae-dark">Work email</label>
+    <input id="ae-dark" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form>
+</div>
+<div class="foot-cols">
+  <div><a class="brand" href="../index.html" style="display:flex"><img src="../assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a><p class="note" style="max-width:320px;line-height:1.7">Street-by-street rank tracking on Google Maps and Apple Maps. An SGEN product.</p></div>
+  <div><h5>PRODUCT</h5><a href="../how-it-works.html">How it works</a><a href="../features.html">Features</a><a href="../integrations.html">Integrations</a><a href="../pricing.html">Pricing</a></div>
+  <div><h5>WIN</h5><a href="../glossary.html">Glossary</a><a href="../beat-competitors.html">Beat competitors</a><a href="../compare.html">Compare</a><a href="../locations/index.html">Locations</a></div>
+  <div><h5>ACCOUNT</h5><a href="../access.html">Get my full audit</a><a href="https://eagleeye.sgen.com/app/">Sign in</a></div>
+</div>
+<footer><span>EAGLE EYE · AN SGEN PRODUCT</span><span>eagleeye.sgen.com</span></footer>
+<script>window.EE_PAGE={"hero":{"seed":138,"water":"w","you":"Your Los Angeles business"},"ask":[["where am I weakest in Los Angeles?","Koreatown: most points there have you outside the top 10."],["who beats me in Downtown?","One rival holds #1 on 7 of the Downtown points."],["where am I in the top 3?","Santa Monica and the centre of the grid."]],"seed":32};</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

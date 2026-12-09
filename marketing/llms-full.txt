@@ -1,0 +1,140 @@
+# Eagle Eye: full reference
+
+## Google Maps Rank Tracker: see your rank on every street | Eagle Eye
+URL: https://eagleeye.sgen.com/
+- Eagle Eye is a local rank tracker: it measures where a business ranks on Google Maps and Apple Maps from every point of a grid, from 3×3 to 21×21.
+- Each scan reports three numbers: LSOV (share of points in the top 3), ARP and ATRP, all defined in the glossary.
+- It names the rival that beats you at each point and projects your numbers if up to 10 of them closed.
+- One credit per grid point searched, from a monthly balance an organisation shares.
+- Built by SGEN. Sign in at eagleeye.sgen.com/app.
+
+## How local grid rank tracking works: LSOV, ARP and ATRP | Eagle Eye
+URL: https://eagleeye.sgen.com/how-it-works.html
+- A scan searches one keyword from every point of a grid around a business, on Google Maps or Apple Maps.
+- Grids run from 3×3 to 21×21 points at the radius you choose.
+- The top 20 results are recorded at each point; a business outside them counts as 21 in ATRP.
+- Failed searches are reported separately, never as a bad rank.
+
+## Local rank tracker features: competitor maps, What if, alerts | Eagle Eye
+URL: https://eagleeye.sgen.com/features.html
+- Scans on Google Maps and Apple Maps, run now or on a schedule.
+- Campaigns put many locations and keywords on one schedule.
+- Analysis: Ask the map, plain-English summary, map card check, What if a rival closed, Did it work, competitor history, alerts.
+- Signed webhooks, Slack, API keys and an MCP server with 18 tools.
+
+## How to beat local competitors on Google Maps | Eagle Eye
+URL: https://eagleeye.sgen.com/beat-competitors.html
+- Eagle Eye shows who ranks above you at every grid point.
+- What if a rival closed projects your LSOV, ARP and ATRP without up to 10 chosen competitors, with nothing charged.
+- Outranked by farther counts the rivals that beat you from further away: the ones beating you on something other than distance.
+- Alerts flag a business new to the top 3 as soon as a scan finds it.
+
+## Eagle Eye vs Local Falcon, BrightLocal and Whitespark
+URL: https://eagleeye.sgen.com/compare.html
+- Compared on 9 December 2026 from each company’s own public pages.
+- “Not stated” means not found on their pages, not proven absent.
+- Eagle Eye grids go to 21×21; BrightLocal Local Search Grid states up to 15×15.
+- Webhooks, a rival-closure projection and plain-language questions over a scan were not stated by the others.
+
+## Eagle Eye integrations: webhooks, Slack, API keys and MCP
+URL: https://eagleeye.sgen.com/integrations.html
+- Each finished scan and scheduled report can be posted to your https address, signed with your secret.
+- Unanswered posts are retried for about 15 hours.
+- Posts can go to a Slack channel instead.
+- An MCP server gives your AI assistant 18 tools over your scans.
+
+## Local rank tracker pricing: one credit per grid point | Eagle Eye
+URL: https://eagleeye.sgen.com/pricing.html
+- One credit per grid point searched: 7×7 = 49, 13×13 = 169, 21×21 = 441.
+- Credits come from a monthly plan balance shared by the organisation.
+- Switched-off points are never charged; What if projections are free.
+- A scheduled scan with an empty balance still runs and unlocks once the balance is refilled.
+
+## Glossary
+### Geo-grid rank tracking
+Measuring where a business ranks on a map search from many points laid out as a grid around it, instead of from one location. Eagle Eye grids run from 3×3 (9 points) to 21×21 (441 points), on Google Maps or Apple Maps.
+
+### Grid point
+One location in the grid from which the keyword is searched. Each point records the top 20 results seen from there. One credit is charged per point searched.
+
+### LSOV (share of local voice)
+The percentage of searched grid points where the business ranks in the top 3. On an 11×11 grid it is the number of top-3 points divided by 121.
+
+### ARP (average rank position)
+The average rank across the points where the business appears in the top 20. Points where it was not found are left out, so ARP can look strong for a business that is invisible on most of the map. Empty, not zero, when it was found nowhere.
+
+### ATRP (average total rank position)
+The average rank across every searched point, with a point where the business was not in the top 20 counted as 21. It is comparable between Eagle Eye scans, not with another tool’s ATRP.
+
+### Not found (20+)
+The map shows 20 results at most, so a business outside them is recorded as not found. ATRP counts it as 21, the smallest number consistent with “not in the top 20”.
+
+### Errored point
+A point where the search failed outright, for example a timeout. It is reported separately and left out of ARP and ATRP, so a failed search never reads as a bad rank.
+
+### Switched-off point
+A point turned off before the sweep, such as one over a lake. It is never searched and never charged, and it is not counted in LSOV.
+
+### Proximity contest
+A keyword where distance from the searcher explains most of the order of the results. Measured on real scans in one city and week, distance explained 0.10 of the ranking for “dentist” and 0.69 for “dentistry for children”.
+
+### Outranked by farther
+The number of listings above a business at a point that are farther from the searcher than it is. They are beating it on something other than distance, which makes them the rivals worth studying.
+
+### What if a rival closed
+A projection of LSOV, ARP and ATRP with up to 10 chosen competitors removed from a scan you already have. Nothing is charged.
+
+### Did it work (lift)
+A check of whether a business’s share of the map grew more than its rivals’ did after a logged change, such as new photos, with how sure that result is.
+
+### Campaign
+Many locations and keywords on one schedule, run once or on a repeat, with branded reports and alerts.
+
+### Locked scan
+A scheduled scan that ran while the organisation had no credits left. It runs so the history has no gap, and its result unlocks when the balance is refilled. Up to 5 can wait, for 30 days.
+
+### Signed webhook
+A post of each finished scan and scheduled report to your https address, signed with your secret so your system can check it came from Eagle Eye, and retried for about 15 hours if it does not answer.
+
+### MCP connection
+Eagle Eye’s MCP server gives an AI assistant you already use 18 tools over your scans, with the rights and charges of the API key it uses.
+
+## Questions
+### Does Eagle Eye use AI to answer my questions?
+No. Ask the map matches your question against the kinds it understands and answers from the scan’s own points, so the same question always gets the same answer and nothing is sent to an AI service. If you use an AI assistant of your own, an API key lets it read your scans.
+
+### What if a scheduled scan runs out of credits?
+It still runs, so no point in your history is missed, but the result stays locked until you top up or subscribe. Up to 5 scans can wait locked at once, for 30 days.
+
+### Can results go straight into our own tools?
+Yes. Set a webhook and each finished scan and scheduled report is posted to your https address, signed so you can check it came from Eagle Eye. API keys let your own code start scans and read results.
+
+### Can I track many locations at once?
+Yes. A campaign puts many locations and keywords on one schedule, run once or on a repeat, with branded reports and rank-change alerts.
+
+## Compared with other geo-grid trackers (from their own public pages, 9 December 2026)
+- Google Maps grid scans: Eagle Eye yes; Local Falcon yes; BrightLocal yes; Whitespark yes
+- Apple Maps grid scans: Eagle Eye yes; Local Falcon yes; BrightLocal not stated; Whitespark not stated
+- Largest grid: Eagle Eye 21×21; Local Falcon not stated; BrightLocal 15×15; Whitespark 225 points
+- Scheduled scans: Eagle Eye yes; Local Falcon yes; BrightLocal not stated; Whitespark yes
+- MCP / AI assistant connection: Eagle Eye yes (18 tools); Local Falcon yes; BrightLocal yes; Whitespark yes
+- Signed webhooks, posted to Slack too: Eagle Eye yes; Local Falcon not stated; BrightLocal not stated; Whitespark not stated
+- What if a rival closed (projection): Eagle Eye yes; Local Falcon not stated; BrightLocal not stated; Whitespark not stated
+- Questions in plain words, answered from the scan: Eagle Eye yes; Local Falcon not stated; BrightLocal not stated; Whitespark not stated
+- Did it work? (lift against rivals): Eagle Eye yes; Local Falcon not stated; BrightLocal not stated; Whitespark not stated
+- Compare two scans: Eagle Eye yes (per point); Local Falcon not stated; BrightLocal yes; Whitespark yes
+- Points over water switched off, not charged: Eagle Eye yes; Local Falcon not stated; BrightLocal not stated; Whitespark not stated
+
+## Locations
+- New York, NY: https://eagleeye.sgen.com/locations/new-york.html
+- Los Angeles, CA: https://eagleeye.sgen.com/locations/los-angeles.html
+- Chicago, IL: https://eagleeye.sgen.com/locations/chicago.html
+- Houston, TX: https://eagleeye.sgen.com/locations/houston.html
+- Phoenix, AZ: https://eagleeye.sgen.com/locations/phoenix.html
+- Dallas, TX: https://eagleeye.sgen.com/locations/dallas.html
+- Austin, TX: https://eagleeye.sgen.com/locations/austin.html
+- Miami, FL: https://eagleeye.sgen.com/locations/miami.html
+- Atlanta, GA: https://eagleeye.sgen.com/locations/atlanta.html
+- Denver, CO: https://eagleeye.sgen.com/locations/denver.html
+- Seattle, WA: https://eagleeye.sgen.com/locations/seattle.html
+- San Diego, CA: https://eagleeye.sgen.com/locations/san-diego.html

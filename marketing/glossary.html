@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local rank tracking glossary: LSOV, ARP, ATRP and geo-grids</title>
+<meta name="description" content="Plain definitions of geo-grid rank tracking terms: LSOV, ARP, ATRP, grid points, not found, proximity contests and more.">
+<link rel="canonical" href="https://eagleeye.sgen.com/glossary.html">
+<meta property="og:title" content="Local rank tracking glossary: LSOV, ARP, ATRP and geo-grids">
+<meta property="og:description" content="Plain definitions of geo-grid rank tracking terms: LSOV, ARP, ATRP, grid points, not found, proximity contests and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eagleeye.sgen.com/glossary.html">
+<meta property="og:site_name" content="Eagle Eye">
+<meta property="og:image" content="https://eagleeye.sgen.com/assets/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local rank tracking glossary: LSOV, ARP, ATRP and geo-grids">
+<meta name="twitter:description" content="Plain definitions of geo-grid rank tracking terms: LSOV, ARP, ATRP, grid points, not found, proximity contests and more.">
+<meta name="twitter:image" content="https://eagleeye.sgen.com/assets/og/home.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050505">
+<link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Eagle Eye","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://eagleeye.sgen.com","publisher":{"@type":"Organization","name":"SGEN"},"description":"Google Maps and Apple Maps rank tracker that measures local rank from every point of a grid around a business."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","name":"Local rank tracking glossary","url":"https://eagleeye.sgen.com/glossary.html","hasDefinedTerm":[{"@type":"DefinedTerm","name":"Geo-grid rank tracking","description":"Measuring where a business ranks on a map search from many points laid out as a grid around it, instead of from one location. Eagle Eye grids run from 3×3 (9 points) to 21×21 (441 points), on Google Maps or Apple Maps.","url":"https://eagleeye.sgen.com/glossary.html#geo-grid"},{"@type":"DefinedTerm","name":"Grid point","description":"One location in the grid from which the keyword is searched. Each point records the top 20 results seen from there. One credit is charged per point searched.","url":"https://eagleeye.sgen.com/glossary.html#point"},{"@type":"DefinedTerm","name":"LSOV (share of local voice)","description":"The percentage of searched grid points where the business ranks in the top 3. On an 11×11 grid it is the number of top-3 points divided by 121.","url":"https://eagleeye.sgen.com/glossary.html#lsov"},{"@type":"DefinedTerm","name":"ARP (average rank position)","description":"The average rank across the points where the business appears in the top 20. Points where it was not found are left out, so ARP can look strong for a business that is invisible on most of the map. Empty, not zero, when it was found nowhere.","url":"https://eagleeye.sgen.com/glossary.html#arp"},{"@type":"DefinedTerm","name":"ATRP (average total rank position)","description":"The average rank across every searched point, with a point where the business was not in the top 20 counted as 21. It is comparable between Eagle Eye scans, not with another tool’s ATRP.","url":"https://eagleeye.sgen.com/glossary.html#atrp"},{"@type":"DefinedTerm","name":"Not found (20+)","description":"The map shows 20 results at most, so a business outside them is recorded as not found. ATRP counts it as 21, the smallest number consistent with “not in the top 20”.","url":"https://eagleeye.sgen.com/glossary.html#not-found"},{"@type":"DefinedTerm","name":"Errored point","description":"A point where the search failed outright, for example a timeout. It is reported separately and left out of ARP and ATRP, so a failed search never reads as a bad rank.","url":"https://eagleeye.sgen.com/glossary.html#errored"},{"@type":"DefinedTerm","name":"Switched-off point","description":"A point turned off before the sweep, such as one over a lake. It is never searched and never charged, and it is not counted in LSOV.","url":"https://eagleeye.sgen.com/glossary.html#switched-off"},{"@type":"DefinedTerm","name":"Proximity contest","description":"A keyword where distance from the searcher explains most of the order of the results. Measured on real scans in one city and week, distance explained 0.10 of the ranking for “dentist” and 0.69 for “dentistry for children”.","url":"https://eagleeye.sgen.com/glossary.html#proximity"},{"@type":"DefinedTerm","name":"Outranked by farther","description":"The number of listings above a business at a point that are farther from the searcher than it is. They are beating it on something other than distance, which makes them the rivals worth studying.","url":"https://eagleeye.sgen.com/glossary.html#outranked"},{"@type":"DefinedTerm","name":"What if a rival closed","description":"A projection of LSOV, ARP and ATRP with up to 10 chosen competitors removed from a scan you already have. Nothing is charged.","url":"https://eagleeye.sgen.com/glossary.html#what-if"},{"@type":"DefinedTerm","name":"Did it work (lift)","description":"A check of whether a business’s share of the map grew more than its rivals’ did after a logged change, such as new photos, with how sure that result is.","url":"https://eagleeye.sgen.com/glossary.html#lift"},{"@type":"DefinedTerm","name":"Campaign","description":"Many locations and keywords on one schedule, run once or on a repeat, with branded reports and alerts.","url":"https://eagleeye.sgen.com/glossary.html#campaign"},{"@type":"DefinedTerm","name":"Locked scan","description":"A scheduled scan that ran while the organisation had no credits left. It runs so the history has no gap, and its result unlocks when the balance is refilled. Up to 5 can wait, for 30 days.","url":"https://eagleeye.sgen.com/glossary.html#locked"},{"@type":"DefinedTerm","name":"Signed webhook","description":"A post of each finished scan and scheduled report to your https address, signed with your secret so your system can check it came from Eagle Eye, and retried for about 15 hours if it does not answer.","url":"https://eagleeye.sgen.com/glossary.html#webhook"},{"@type":"DefinedTerm","name":"MCP connection","description":"Eagle Eye’s MCP server gives an AI assistant you already use 18 tools over your scans, with the rights and charges of the API key it uses.","url":"https://eagleeye.sgen.com/glossary.html#mcp"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://eagleeye.sgen.com/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://eagleeye.sgen.com/glossary.html"}]}</script>
+</head>
+<body>
+<div id="glow"></div>
+<nav id="nav">
+  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a>
+  <div class="links"><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="beat-competitors.html">Beat competitors</a><a href="compare.html">Compare</a><a href="locations/index.html">Locations</a><a href="pricing.html">Pricing</a></div>
+  <a class="btn line sm" href="https://eagleeye.sgen.com/app/">Sign in</a>
+  <a class="btn red sm" href="access.html">Get my audit</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"></button>
+</nav>
+
+<header class="phero">
+  <div class="crumbs"><a href="index.html">Home</a> / Glossary</div>
+  <div class="kicker" style="margin-top:22px">16 terms</div>
+  <h1>Say it<br><span class="r">precisely.</span></h1>
+  <p class="lede">The words of local rank tracking, defined the way Eagle Eye measures them.</p>
+  <div class="hero-cta" style="position:relative"><form class="audit phero" action="access.html" method="get">
+    <label class="sr" for="ae-phero">Work email</label>
+    <input id="ae-phero" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form></div>
+</header>
+<section class="block"><dl class="gloss"><dt id="geo-grid">Geo-grid rank tracking</dt><dd>Measuring where a business ranks on a map search from many points laid out as a grid around it, instead of from one location. Eagle Eye grids run from 3×3 (9 points) to 21×21 (441 points), on Google Maps or Apple Maps.</dd><dt id="point">Grid point</dt><dd>One location in the grid from which the keyword is searched. Each point records the top 20 results seen from there. One credit is charged per point searched.</dd><dt id="lsov">LSOV (share of local voice)</dt><dd>The percentage of searched grid points where the business ranks in the top 3. On an 11×11 grid it is the number of top-3 points divided by 121.</dd><dt id="arp">ARP (average rank position)</dt><dd>The average rank across the points where the business appears in the top 20. Points where it was not found are left out, so ARP can look strong for a business that is invisible on most of the map. Empty, not zero, when it was found nowhere.</dd><dt id="atrp">ATRP (average total rank position)</dt><dd>The average rank across every searched point, with a point where the business was not in the top 20 counted as 21. It is comparable between Eagle Eye scans, not with another tool’s ATRP.</dd><dt id="not-found">Not found (20+)</dt><dd>The map shows 20 results at most, so a business outside them is recorded as not found. ATRP counts it as 21, the smallest number consistent with “not in the top 20”.</dd><dt id="errored">Errored point</dt><dd>A point where the search failed outright, for example a timeout. It is reported separately and left out of ARP and ATRP, so a failed search never reads as a bad rank.</dd><dt id="switched-off">Switched-off point</dt><dd>A point turned off before the sweep, such as one over a lake. It is never searched and never charged, and it is not counted in LSOV.</dd><dt id="proximity">Proximity contest</dt><dd>A keyword where distance from the searcher explains most of the order of the results. Measured on real scans in one city and week, distance explained 0.10 of the ranking for “dentist” and 0.69 for “dentistry for children”.</dd><dt id="outranked">Outranked by farther</dt><dd>The number of listings above a business at a point that are farther from the searcher than it is. They are beating it on something other than distance, which makes them the rivals worth studying.</dd><dt id="what-if">What if a rival closed</dt><dd>A projection of LSOV, ARP and ATRP with up to 10 chosen competitors removed from a scan you already have. Nothing is charged.</dd><dt id="lift">Did it work (lift)</dt><dd>A check of whether a business’s share of the map grew more than its rivals’ did after a logged change, such as new photos, with how sure that result is.</dd><dt id="campaign">Campaign</dt><dd>Many locations and keywords on one schedule, run once or on a repeat, with branded reports and alerts.</dd><dt id="locked">Locked scan</dt><dd>A scheduled scan that ran while the organisation had no credits left. It runs so the history has no gap, and its result unlocks when the balance is refilled. Up to 5 can wait, for 30 days.</dd><dt id="webhook">Signed webhook</dt><dd>A post of each finished scan and scheduled report to your https address, signed with your secret so your system can check it came from Eagle Eye, and retried for about 15 hours if it does not answer.</dd><dt id="mcp">MCP connection</dt><dd>Eagle Eye’s MCP server gives an AI assistant you already use 18 tools over your scans, with the rights and charges of the API key it uses.</dd></dl></section>
+<div class="cta-band reveal">
+  <div><h2>The top three is<br>where the money is.</h2><p class="cta-sub">See which streets put you there, and which ones hand your customers to someone else.</p></div>
+  <form class="audit dark" action="access.html" method="get">
+    <label class="sr" for="ae-dark">Work email</label>
+    <input id="ae-dark" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form>
+</div>
+<div class="foot-cols">
+  <div><a class="brand" href="index.html" style="display:flex"><img src="assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a><p class="note" style="max-width:320px;line-height:1.7">Street-by-street rank tracking on Google Maps and Apple Maps. An SGEN product.</p></div>
+  <div><h5>PRODUCT</h5><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="integrations.html">Integrations</a><a href="pricing.html">Pricing</a></div>
+  <div><h5>WIN</h5><a href="glossary.html">Glossary</a><a href="beat-competitors.html">Beat competitors</a><a href="compare.html">Compare</a><a href="locations/index.html">Locations</a></div>
+  <div><h5>ACCOUNT</h5><a href="access.html">Get my full audit</a><a href="https://eagleeye.sgen.com/app/">Sign in</a></div>
+</div>
+<footer><span>EAGLE EYE · AN SGEN PRODUCT</span><span>eagleeye.sgen.com</span></footer>
+<script>window.EE_PAGE={};</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How local grid rank tracking works: LSOV, ARP and ATRP | Eagle Eye</title>
+<meta name="description" content="How a geo-grid scan works, what LSOV, ARP and ATRP measure, and why distance explains one keyword and not another.">
+<link rel="canonical" href="https://eagleeye.sgen.com/how-it-works.html">
+<meta property="og:title" content="How local grid rank tracking works: LSOV, ARP and ATRP | Eagle Eye">
+<meta property="og:description" content="How a geo-grid scan works, what LSOV, ARP and ATRP measure, and why distance explains one keyword and not another.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eagleeye.sgen.com/how-it-works.html">
+<meta property="og:site_name" content="Eagle Eye">
+<meta property="og:image" content="https://eagleeye.sgen.com/assets/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How local grid rank tracking works: LSOV, ARP and ATRP | Eagle Eye">
+<meta name="twitter:description" content="How a geo-grid scan works, what LSOV, ARP and ATRP measure, and why distance explains one keyword and not another.">
+<meta name="twitter:image" content="https://eagleeye.sgen.com/assets/og/home.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050505">
+<link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Eagle Eye","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://eagleeye.sgen.com","publisher":{"@type":"Organization","name":"SGEN"},"description":"Google Maps and Apple Maps rank tracker that measures local rank from every point of a grid around a business."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://eagleeye.sgen.com/"},{"@type":"ListItem","position":2,"name":"How it works","item":"https://eagleeye.sgen.com/how-it-works.html"}]}</script>
+</head>
+<body>
+<div id="glow"></div>
+<nav id="nav">
+  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a>
+  <div class="links"><a href="how-it-works.html" class="on">How it works</a><a href="features.html">Features</a><a href="beat-competitors.html">Beat competitors</a><a href="compare.html">Compare</a><a href="locations/index.html">Locations</a><a href="pricing.html">Pricing</a></div>
+  <a class="btn line sm" href="https://eagleeye.sgen.com/app/">Sign in</a>
+  <a class="btn red sm" href="access.html">Get my audit</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"></button>
+</nav>
+
+<header class="phero">
+  <div class="crumbs"><a href="index.html">Home</a> / How it works</div>
+  <div class="kicker" style="margin-top:22px">The method</div>
+  <h1>How it<br><span class="r">works.</span></h1>
+  <p class="lede">One search from one spot tells you nothing about the street next door. Eagle Eye searches from every point of a grid and shows the whole picture.</p>
+  <div class="hero-cta" style="position:relative"><form class="audit phero" action="access.html" method="get">
+    <label class="sr" for="ae-phero">Work email</label>
+    <input id="ae-phero" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form></div>
+</header>
+<aside class="facts-box" aria-label="Key facts"><h2>KEY FACTS</h2><ul><li>A scan searches one keyword from every point of a grid around a business, on Google Maps or Apple Maps.</li><li>Grids run from 3×3 to 21×21 points at the radius you choose.</li><li>The top 20 results are recorded at each point; a business outside them counts as 21 in ATRP.</li><li>Failed searches are reported separately, never as a bad rank.</li></ul></aside>
+<section class="block" style="padding-bottom:0">
+  <div class="steps">
+    <div class="step reveal"><h3>Pick the business and keyword</h3><p>The listing you want to measure and the search a customer would type.</p></div>
+    <div class="step reveal"><h3>Lay the grid</h3><p>A grid from 3×3 to 21×21 points around the business, at the radius you choose. Points over water can be switched off before the sweep.</p></div>
+    <div class="step reveal"><h3>Search from every point</h3><p>Google Maps or Apple Maps is searched from each point, and the top 20 results are recorded.</p></div>
+    <div class="step reveal"><h3>Read the map</h3><p>A rank map, three numbers to follow over time, the rivals that beat you, and why.</p></div>
+  </div>
+</section>
+<section class="block" id="numbers">
+  <div class="eyebrow reveal"><b>01</b> The numbers</div>
+  <h2 class="reveal">One number lies.<br><span class="stroke">Three don't.</span></h2>
+  <p class="body reveal">Each scan comes down to three numbers a client can follow over time. Click any point to change its rank, or load a preset, and watch them move.</p>
+  <div class="lab">
+    <div class="reveal">
+      <div class="board">
+        <div class="cells" id="cells"></div>
+        <div class="hint"><span>Click a point: 1 → 3 → 7 → 15 → 20+ → off</span><span>□ = business location</span></div>
+      </div>
+      <div class="presets" id="presets">
+        <button class="chip on" data-p="real">A real-looking market</button>
+        <button class="chip" data-p="liar">Looks great on ARP</button>
+        <button class="chip" data-p="king">Owns the map</button>
+        <button class="chip" data-p="lake">Lake on the east side</button>
+      </div>
+    </div>
+    <div class="meters reveal">
+      <div class="meter"><span class="k">LSOV</span><span class="v" id="mL">0%</span><span class="n">Share of local voice</span>
+        <span class="d">The share of searched points where you sit in the top 3. How much of the map you hold.</span></div>
+      <div class="meter" id="mArpBox"><span class="k">ARP</span><span class="v" id="mA">-</span><span class="n">Average rank position</span>
+        <span class="d">Your average rank where you rank at all. It skips the points where you were not found, so it flatters a business that is invisible on most of the map.</span></div>
+      <div class="meter"><span class="k">ATRP</span><span class="v" id="mT">-</span><span class="n">Average total rank position</span>
+        <span class="d">The same average, with every point where you were not found counted as 21. The honest one.</span></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="why" style="background:linear-gradient(180deg,transparent,#0a0a0a 30%,#0a0a0a 70%,transparent)">
+  <div class="prox">
+    <div>
+      <div class="eyebrow reveal"><b>02</b> Why you lose</div>
+      <h2 class="reveal">Too far away,<br>or <span class="r">out-ranked?</span></h2>
+      <p class="body reveal">Losing because you are far away and losing despite being close need opposite fixes. Eagle Eye measures how much distance explains the order of the results at every point, and counts the rivals that beat you from further away.</p>
+      <div class="toggle reveal" id="kw"><button class="on" data-k="0">"dentist"</button><button data-k="1">"dentistry for children"</button></div>
+      <div class="rho reveal"><span id="rho">0.10</span><small>HOW MUCH DISTANCE EXPLAINS THE RANKING</small></div>
+      <p class="foot reveal">Measured on real scans in the same city and the same week. One keyword is a prominence contest, the other a proximity contest, for the same business.</p>
+    </div>
+    <div class="scatter reveal"><canvas id="sc"></canvas></div>
+  </div>
+</section>
+<section class="block" id="proof">
+  <div class="eyebrow reveal"><b>03</b> Two sweeps are evidence</div>
+  <h2 class="reveal">One scan is a snapshot.<br><span class="r">Two are proof.</span></h2>
+  <p class="body reveal">Compare two sweeps of the same grid, point by point. A business that stopped showing up did not fall 15 places. It disappeared, and Eagle Eye says so. Drag the line.</p>
+  <div class="ba reveal" id="ba">
+    <canvas id="baBefore"></canvas><canvas id="baAfter" class="after"></canvas>
+    <span class="tag" style="left:18px">BEFORE</span><span class="tag" style="right:18px">AFTER</span>
+    <div class="handle" id="baH"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--green-hi)"></i>improved</span><span><i style="background:var(--red-hi)"></i>worsened</span>
+    <span><i style="background:#fff"></i>entered</span><span><i style="background:#555;outline:1px solid var(--red-hi)"></i>lost</span><span><i style="background:#2a2a2a"></i>held</span>
+  </div>
+</section>
+<section class="block" style="padding-top:0">
+  <div class="eyebrow reveal"><b>04</b> About that 21</div>
+  <h2 class="reveal">Honest about<br><span class="stroke">what it can't see.</span></h2>
+  <p class="body reveal">The map shows 20 results at most. A point where you are not in the top 20 counts as 21 in ATRP, the smallest number consistent with "not in the top 20". So Eagle Eye's ATRP compares with other Eagle Eye scans, not with another tool's. ARP and LSOV do not depend on that number at all. A point where the search failed is reported on its own, never folded into the numbers.</p>
+</section>
+<div class="cta-band reveal">
+  <div><h2>The top three is<br>where the money is.</h2><p class="cta-sub">See which streets put you there, and which ones hand your customers to someone else.</p></div>
+  <form class="audit dark" action="access.html" method="get">
+    <label class="sr" for="ae-dark">Work email</label>
+    <input id="ae-dark" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+    <button class="btn red" type="submit">Get my full audit →</button>
+  </form>
+</div>
+<div class="foot-cols">
+  <div><a class="brand" href="index.html" style="display:flex"><img src="assets/icon.svg" alt="" width="30" height="30">EAGLE EYE</a><p class="note" style="max-width:320px;line-height:1.7">Street-by-street rank tracking on Google Maps and Apple Maps. An SGEN product.</p></div>
+  <div><h5>PRODUCT</h5><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="integrations.html">Integrations</a><a href="pricing.html">Pricing</a></div>
+  <div><h5>WIN</h5><a href="glossary.html">Glossary</a><a href="beat-competitors.html">Beat competitors</a><a href="compare.html">Compare</a><a href="locations/index.html">Locations</a></div>
+  <div><h5>ACCOUNT</h5><a href="access.html">Get my full audit</a><a href="https://eagleeye.sgen.com/app/">Sign in</a></div>
+</div>
+<footer><span>EAGLE EYE · AN SGEN PRODUCT</span><span>eagleeye.sgen.com</span></footer>
+<script>window.EE_PAGE={};</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
